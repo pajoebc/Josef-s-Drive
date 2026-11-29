@@ -5,7 +5,7 @@ let n = 0;
 const F = (name, desc, kids, o = {}) => ({ id: "n" + ++n, name, kind: "folder", desc, kids, mod: D, ...o });
 const X = (name, type, desc, o = {}) => ({ id: "n" + ++n, name, kind: "file", type, desc, ph: true, mod: D, ...o });
 
-const DP = "assets/dowslakers/";
+const DP = "./";
 const PHOTOS = [
   ["tan-kaftan-embroidered-front", "Tan Kaftan: Embroidered Front Panel", "Tan kaftan with quilted-stitch front panel and matching trousers."],
   ["tan-kaftan-back-nameplate", "Tan Kaftan: Dowslakers Nameplate", "Rear view showing the Dowslakers metal nameplate at the back yoke."],
@@ -92,7 +92,7 @@ const ROOT = [
       ]),
       X("Social Media Development", "doc", "Instagram, TikTok and Facebook content direction.", { ph: false }),
       X("Brand Campaign Concepts", "doc", "Anniversary concepts, customer appreciation and brand storytelling.", { ph: false })]),
-    X("dowslakers.png", "img", "Brand image from the supplied Dowslakers photography (nameplate detail). No official logo file was supplied.", { ph: false, img: "assets/dowslakers.png" })
+    X("dowslakers.png", "img", "Brand image from the supplied Dowslakers photography (nameplate detail). No official logo file was supplied.", { ph: false, img: "./dowslakers.png" })
   ], { star: 1 }),
   X("About Olusesan Josephs", "doc", "Marketing and growth professional, project manager and founder based in Lagos, Nigeria. Contact details: add email here.", { ph: false, img: "assets/profile.jpg", about: 1 })
 ];
