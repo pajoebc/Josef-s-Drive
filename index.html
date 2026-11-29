@@ -1,100 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
-  <meta name="description" content="Josef's Drive. Selected marketing, growth and brand work by Olusesan Josephs.">
-  <title>Josef's Drive — Olusesan Josephs</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8fafd">
+<title>Josef's Drive | Olusesan Josephs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open navigation"><span class="menu-glyph">☰</span></button>
-      <a class="brand" href="#" aria-label="Josef's Drive home">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span>Josef's <b>Drive</b></span>
-      </a>
-      <label class="search-wrap">
-        <span class="search-icon">⌕</span>
-        <input id="searchInput" type="search" placeholder="Search projects, skills and work" autocomplete="off">
-        <kbd>⌘ K</kbd>
-      </label>
-      <button class="avatar" id="aboutShortcut" aria-label="About Olusesan">OJ</button>
-    </header>
-
-    <div class="layout">
-      <aside class="sidebar" id="sidebar">
-        <button class="new-button" id="homeButton"><span>＋</span> My Drive</button>
-        <div class="side-label">WORKSPACE</div>
-        <nav id="folderNav" class="folder-nav">
-          <button class="nav-item active" data-folder="all"><span class="nav-icon">▦</span> All projects</button>
-          <button class="nav-item" data-folder="featured"><span class="nav-icon">☆</span> Featured work</button>
-          <button class="nav-item" data-folder="performance"><span class="nav-icon">↗</span> Performance marketing</button>
-          <button class="nav-item" data-folder="growth"><span class="nav-icon">⌁</span> Growth strategy</button>
-          <button class="nav-item" data-folder="brand"><span class="nav-icon">▧</span> Brand & product</button>
-          <button class="nav-item" data-folder="ventures"><span class="nav-icon">▣</span> Business ventures</button>
-        </nav>
-        <div class="sidebar-bottom">
-          <div class="side-label">PROFILE</div>
-          <button class="nav-item" id="aboutNav"><span class="nav-icon">◉</span> About Olusesan</button>
-          <button class="nav-item" id="contactNav"><span class="nav-icon">↗</span> Contact</button>
-          <div class="sidebar-note"><span class="status-dot"></span> Available for selected opportunities</div>
-        </div>
-      </aside>
-
-      <main class="main-content">
-        <div class="welcome-row">
-          <div>
-            <div class="eyebrow">PERSONAL WORKSPACE <span>·</span> LAGOS, NIGERIA</div>
-            <h1>Work, <em>with context.</em></h1>
-            <p class="intro">A working archive of strategy, experiments and growth projects by Olusesan Josephs.</p>
-          </div>
-          <div class="profile-chip"><span class="profile-initials">OJ</span><span><b>Olusesan Josephs</b><small>Marketing & Growth</small></span></div>
-        </div>
-
-        <section class="toolbar">
-          <div class="breadcrumbs"><span>My Drive</span><span class="crumb-slash">/</span><b id="currentFolder">All projects</b></div>
-          <div class="toolbar-actions">
-            <span class="result-count" id="resultCount">3 projects</span>
-            <div class="view-switch" aria-label="File display">
-              <button class="view-button active" id="gridView" aria-label="Grid view" title="Grid view">▦</button>
-              <button class="view-button" id="listView" aria-label="List view" title="List view">☷</button>
-            </div>
-          </div>
-        </section>
-
-        <section class="content-area">
-          <div class="section-heading"><div><span class="section-kicker">YOUR FILES</span><h2 id="sectionTitle">Selected projects</h2></div><span class="sort-label">Recently curated <span>⌄</span></span></div>
-          <div id="projectGrid" class="project-grid" aria-live="polite"></div>
-          <div id="emptyState" class="empty-state" hidden><div class="empty-symbol">⌕</div><h3>No matching files</h3><p>Try another search term or choose a different folder.</p><button class="text-button" id="clearSearch">Clear search</button></div>
-        </section>
-
-        <section class="about-strip" id="aboutSection">
-          <div class="about-monogram">OJ<span>.</span></div>
-          <div class="about-copy"><span class="section-kicker">THE PERSON BEHIND THE FILES</span><h2>Olusesan Josephs</h2><p>I work across performance marketing, growth strategy and brand development. This space documents the thinking and work behind selected projects.</p></div>
-          <button class="outline-button" id="aboutOpen">View profile <span>↗</span></button>
-        </section>
-
-        <footer class="footer" id="contactSection"><span>JOSEF'S DRIVE <span class="footer-dot">·</span> OLUSESAN JOSEPHS</span><span>Built as a living portfolio.</span><a href="mailto:">Get in touch ↗</a></footer>
-      </main>
+<header class="topbar">
+  <button class="menu" id="menu" aria-label="Open menu">☰</button>
+  <a class="brand" href="#"><span class="drive-logo">◆</span><span>Josef's Drive</span></a>
+  <label class="search"><span>⌕</span><input id="search" placeholder="Search in Drive" type="search"><kbd>⌘ K</kbd></label>
+  <button class="avatar" id="profile" aria-label="Open profile">OJ</button>
+</header>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <button class="new">＋ <span>New</span></button>
+    <p class="side-heading">WORKSPACE</p>
+    <button class="nav active" data-filter="all">▦ <span>All projects</span></button>
+    <button class="nav" data-filter="featured">☆ <span>Featured work</span></button>
+    <button class="nav" data-filter="performance">↗ <span>Performance marketing</span></button>
+    <button class="nav" data-filter="growth">⌁ <span>Growth strategy</span></button>
+    <button class="nav" data-filter="brand">▧ <span>Brand &amp; product</span></button>
+    <div class="side-bottom">
+      <p class="side-heading">PROFILE</p>
+      <button class="nav" id="about">◉ <span>About Olusesan</span></button>
+      <a class="nav" href="mailto:" id="contact">↗ <span>Contact</span></a>
     </div>
-  </div>
-
-  <div class="overlay" id="overlay"></div>
-  <aside class="preview-panel" id="previewPanel" aria-hidden="true">
-    <div class="preview-top"><span class="preview-type" id="previewType">PROJECT FILE</span><button class="close-preview" id="closePreview" aria-label="Close preview">×</button></div>
-    <div class="preview-scroll" id="previewContent"></div>
   </aside>
-
-  <div class="profile-modal" id="profileModal" aria-hidden="true">
-    <div class="modal-card"><button class="close-preview modal-close" id="closeModal" aria-label="Close">×</button><span class="section-kicker">PROFILE FILE</span><div class="about-monogram large">OJ<span>.</span></div><h2>Olusesan Josephs</h2><p class="modal-role">Marketing & Growth · Lagos, Nigeria</p><p>I work across performance marketing, audience strategy, business growth and online brand development. Josef's Drive is a curated record of selected work, decisions and outcomes.</p><div class="modal-actions"><a class="outline-button" href="#contactSection" id="modalContact">Contact <span>↗</span></a><span class="small-note">CV download will be added when the latest CV is supplied.</span></div></div>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-</html>
+  <main>
+    <div class="intro">
+      <div><p class="eyebrow">PERSONAL WORKSPACE · LAGOS, NIGERIA</p><h1>Good work, well organised.</h1><p class="sub">Selected strategy, marketing and growth work by Olusesan Josephs.</p></div>
+      <div class="profile-label"><span class="mini-avatar">OJ</span><span><b>Olusesan Josephs</b><small>Growth &amp; Marketing</small></span></div>
+    </div>
+    <div class="toolbar"><div class="crumb">My Drive <span>/</span> <b id="folderName">All projects</b></div><div class="tools"><span id="count">3 projects</span><button id="grid" class="view selected" aria-label="Grid view">▦</button><button id="list" class="view" aria-label="List view">☷</button></div></div>
+    <section><div class="section-head"><div><small>YOUR FILES</small><h2 id="heading">All projects</h2></div><span class="sort">Name⌄</span></div><div id="projects" class="projects"></div><div id="empty" class="empty" hidden><h3>No matching files</h3><p>Try another search or folder.</p></div></section>
+    <section class="about-card"><span class="mini-avatar big">OJ</span><div><small>THE PERSON BEHIND THE FILES</small><h2>Olusesan Josephs</h2><p>Growth and marketing professional working across performance marketing, audience strategy, business growth, client acquisition and online brand development.</p></div><button id="viewProfile">View profile ↗</button></section>
+    <footer>JOSEF'S DRIVE · OLUSESAN JOSEPHS <span>Selected work and working notes.</span></footer>
+  </main>
+</div>
+<div class="shade" id="shade"></div><aside class="preview" id="preview"><div class="preview-head"><small>PROJECT FILE</small><button id="close">×</button></div><div id="details" class="details"></div></aside>
+<div class="modal" id="modal"><div class="modal-card"><button id="modalClose">×</button><span class="mini-avatar big">OJ</span><h2>Olusesan Josephs</h2><p class="blue">Growth &amp; Marketing · Lagos, Nigeria</p><p>I work across performance marketing, audience strategy, business growth, client acquisition and online brand development. Josef's Drive documents selected projects, decisions and outcomes.</p><p class="note">Your profile photo will replace these initials when you provide the image.</p></div></div>
+<script src="app.js"></script>
+</body></html>
