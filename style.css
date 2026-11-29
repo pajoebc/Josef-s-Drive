@@ -119,3 +119,27 @@ h3{font-size:14px;font-weight:500;color:var(--tx2);margin:12px 0}
  .card .pv{height:110px}
  .list .nm{max-width:55vw}
 }
+
+/* Dowslakers case study (additive) */
+.cs{padding-top:16px}
+.cs-k{font-size:12px;letter-spacing:.8px;font-weight:500;color:var(--bl);margin:24px 0 8px}
+.cs-k:first-child{margin-top:0}
+.cs-h{font-size:22px;font-weight:400;line-height:28px;color:var(--tx);margin:0 0 12px}
+.cs-p{font-size:14px;line-height:20px;color:var(--tx2);margin:0 0 8px}
+.cs-m{font-size:12px;line-height:18px;color:var(--tx2);margin:8px 0 0}
+.cs-s{font-size:12px;line-height:18px;color:#5f6368;margin:16px 0 0;padding-top:12px;border-top:1px solid #e3e3e3}
+.cs-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.cs-tags span{border:1px solid var(--bd);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--tx2)}
+.cs-fig{margin:0 0 8px}
+.cs-fig img{width:100%;height:auto;display:block;border-radius:12px}
+.cs-fig figcaption{font-size:12px;color:#5f6368;margin-top:4px}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.cs-box{background:#f0f4f9;border-radius:12px;padding:12px 16px;margin:8px 0}
+.cs-box b{font-weight:500;font-size:14px}
+.cs-box p{font-size:14px;line-height:20px;color:var(--tx2);margin:4px 0 0}
+.cs-card{border-radius:16px;padding:12px 16px;margin:0 0 8px}
+.cs-card b{font-weight:500;font-size:14px;color:#041e49}
+.cs-card ul,.cs-ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:22px;color:var(--tx2)}
+.cs-flow{display:flex;flex-direction:column;align-items:stretch;text-align:center}
+.cs-flow span{background:var(--act);color:#041e49;border-radius:16px;padding:10px;font-size:13px;font-weight:500}
+.cs-flow i{font-style:normal;color:var(--bl);line-height:22px}

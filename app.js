@@ -5,6 +5,42 @@ let n = 0;
 const F = (name, desc, kids, o = {}) => ({ id: "n" + ++n, name, kind: "folder", desc, kids, mod: D, ...o });
 const X = (name, type, desc, o = {}) => ({ id: "n" + ++n, name, kind: "file", type, desc, ph: true, mod: D, ...o });
 
+const DP = "assets/dowslakers/";
+const PHOTOS = [
+  ["tan-kaftan-embroidered-front", "Tan Kaftan: Embroidered Front Panel", "Tan kaftan with quilted-stitch front panel and matching trousers."],
+  ["tan-kaftan-back-nameplate", "Tan Kaftan: Dowslakers Nameplate", "Rear view showing the Dowslakers metal nameplate at the back yoke."],
+  ["royal-blue-embroidered-set-with-cap", "Royal Blue Embroidered Set with Cap", "Royal blue short-sleeve set with embroidered bib and matching cap."],
+  ["navy-striped-set-with-trousers", "Navy Striped Set with Trousers", "Navy and black striped tunic with patch pocket and matching trousers."],
+  ["charcoal-kaftan-button-pocket-detail", "Charcoal Kaftan: Button and Pocket Detail", "Close-up of contrast stitching, crystal buttons and chest pocket."],
+  ["charcoal-kaftan-cuff-detail", "Charcoal Kaftan: Cuff Detail", "Close-up of the cuff, sleeve placket and button."],
+  ["rust-kaftan-embroidered-shoulder", "Rust Kaftan: Embroidered Shoulder", "Rust kaftan with black scroll embroidery and mandarin collar."],
+  ["blue-striped-shirt-floral-embroidery", "Blue Striped Shirt: Floral Embroidery", "Striped zip shirt with navy floral embroidery and collar detail."]
+];
+const pic = (i, c) => `<figure class="cs-fig"><img src="${DP}${PHOTOS[i][0]}.jpg" alt="${PHOTOS[i][1]}" loading="lazy"><figcaption>${c || PHOTOS[i][1]}</figcaption></figure>`;
+const CASE = `<div class="cs-k">DOWSLAKERS</div><h2 class="cs-h">Building a stronger digital presence for premium menswear.</h2>
+<div class="cs-tags"><span>Brand Positioning</span><span>Digital Growth</span><span>Media &amp; Marketing</span></div>
+${pic(2, "")}
+<p class="cs-m">Engagement commencement: September 2026<br>Role: Marketing &amp; Growth Consultant</p>
+<div class="cs-k">THE BRAND</div>
+<p class="cs-p">Dowslakers is a premium ready-made menswear brand serving ambitious Nigerian men.</p>
+<p class="cs-p">Its brand direction is built around distinction, personal presentation and executive presence.</p>
+<div class="cs-k">THE TARGET CUSTOMER</div>
+<div class="cs-box"><b>THE AMBITIOUS NIGERIAN MAN</b><p>Professionals, executives and entrepreneurs who understand the value of how they present themselves.</p></div>
+<div class="cs-k">THREE STRATEGIC WORKSTREAMS</div>
+<div class="cs-card" style="background:#d3e3fd"><b>BRAND POSITIONING</b><ul><li>Premium market positioning.</li><li>Target customer definition.</li><li>Brand identity and messaging.</li><li>Product and service architecture.</li></ul></div>
+<div class="cs-card" style="background:#c4eed0"><b>DIGITAL GROWTH</b><ul><li>Competitive intelligence.</li><li>Customer acquisition opportunities.</li><li>Digital customer journey.</li><li>Website opportunity assessment.</li><li>Retention and advocacy strategy.</li></ul></div>
+<div class="cs-card" style="background:#fce8b2"><b>MEDIA &amp; MARKETING</b><ul><li>Content and media direction.</li><li>Product photography direction.</li><li>Social media development.</li><li>Brand storytelling.</li><li>Campaign concepts.</li></ul></div>
+<div class="cs-k">THE DIGITAL GROWTH FRAMEWORK</div>
+<div class="cs-flow"><span>POSITIONING</span><i>↓</i><span>DISCOVERY</span><i>↓</i><span>SOCIAL &amp; CONTENT</span><i>↓</i><span>CUSTOMER CONVERSION</span><i>↓</i><span>CUSTOMER EXPERIENCE</span><i>↓</i><span>RETENTION &amp; ADVOCACY</span></div>
+<div class="cs-k">MEDIA &amp; BRAND DEVELOPMENT</div>
+<div class="cs-grid">${pic(0)}${pic(3)}${pic(6)}${pic(7)}</div>
+<ul class="cs-ul"><li>Product presentation and visual direction.</li><li>Social media development.</li><li>Brand storytelling and campaign concepts.</li><li>Customer appreciation communication.</li></ul>
+<div class="cs-box"><b>Anniversary creative direction</b><p>“12 years of Dowslakers. 12 years of dressing distinction.”</p><p>The messaging explored an audience of men who lead, build and command attention.</p></div>
+<div class="cs-k">STRATEGIC INTENT</div>
+<h2 class="cs-h">Protect the premium identity. Strengthen the digital growth structure.</h2>
+<p class="cs-p">An ongoing contract engagement focused on strengthening Dowslakers’ brand positioning, digital growth strategy and marketing development.</p>
+<p class="cs-s">This case study presents the strategic scope and work developed during the engagement. No unverified performance results are claimed.</p>`;
+
 const ROOT = [
   F("VirtiumStack", "Role: Lead | Growth & Marketing Strategist. Performance marketing, audience segmentation, campaign strategy, cold outreach copywriting, prospect research, email-list building, client acquisition and growth strategy.", [
     X("VirtiumStack Case Study", "doc", "Case study covering the growth and marketing work. " + PH),
@@ -29,11 +65,34 @@ const ROOT = [
     X("washr.png", "img", "Logo asset slot. Add assets/washr.png.", { img: "assets/washr.png" })
   ], { star: 1 }),
   F("Dowslakers", "Role: Marketing and Growth Consultant, Contract Engagement. Started September 2026. Online brand repositioning, online growth strategy, media development and marketing development.", [
-    X("Dowslakers Engagement Overview", "doc", "Contract engagement started September 2026. No performance figures are stated. " + PH),
-    F("Brand Repositioning", "Online brand repositioning.", [X("Repositioning Brief", "doc", PH)]),
-    F("Growth Strategy", "Online growth strategy.", [X("Online Growth Plan", "doc", PH)]),
-    F("Media & Marketing Development", "Media and marketing development.", [X("Media Development Notes", "doc", PH), X("Marketing Development Plan", "doc", PH)]),
-    X("dowslakers.png", "img", "Logo asset slot. Add assets/dowslakers.png.", { img: "assets/dowslakers.png" })
+    X("Dowslakers | Brand & Digital Growth Engagement", "doc", "Visual case study of the strategic scope and work developed during the engagement. No unverified performance results are claimed.", { ph: false, html: CASE, img: DP + PHOTOS[2][0] + ".jpg" }),
+    F("Brand Positioning", "Premium brand positioning, customer definition, product architecture and messaging developed to strengthen Dowslakers’ identity in the Nigerian menswear market.", [
+      X("Brand Positioning Strategy", "doc", "Establishing Dowslakers as a premium ready-made menswear brand, supported by higher-touch styling and tailoring services. Core positioning statement: “Dowslakers is a premium ready-made menswear brand serving ambitious Nigerian men who understand that personal presentation is part of professional presence.”", { ph: false }),
+      X("Target Customer Profile", "doc", "The Ambitious Nigerian Man. Professionals, executives and entrepreneurs who value appearance, confidence and distinction.", { ph: false }),
+      X("Brand Messaging Framework", "doc", "Communication centred on executive presence, premium identity and dressing with distinction.", { ph: false }),
+      X("Product & Service Architecture", "doc", "Ready-made menswear as the core commercial offering, supported by bespoke tailoring, fabric sourcing, personal styling and fashion concierge services.", { ph: false })]),
+    F("Growth Strategy", "Digital growth strategy, competitive intelligence, customer acquisition opportunities and conversion journey development for sustainable online growth.", [
+      X("Digital Growth Strategy", "doc", "A structured framework connecting positioning, discovery, acquisition, conversion and customer retention. Strategic observation: Dowslakers already had an existing social and referral-led sales engine. The opportunity was to strengthen discoverability, develop an owned digital presence and create a more structured customer retention system.", { ph: false }),
+      X("Competitive Intelligence", "doc", "Market review covering Mudi, Mai Atafo, Yomi Casual, David Wej, Kamsi Tcharles, Businessmen’s Closet, Habana, D&D and JohnnieFits.", { ph: false }),
+      X("Customer Acquisition Strategy", "doc", "Channel strategy across Instagram, TikTok, Facebook, search and referrals.", { ph: false }),
+      X("Digital Customer Journey", "doc", "Positioning → Search → Social → Website → Purchase → Experience → Retention → Advocacy.", { ph: false }),
+      X("Website Opportunity Assessment", "doc", "Recommendations for an owned digital destination to improve discovery, credibility and purchase experience. This is a recommendation, not a completed website.", { ph: false })]),
+    F("Media & Marketing", "Media development, visual content direction and marketing communication designed to strengthen Dowslakers’ premium brand identity and digital presence.", [
+      X("Content & Media Strategy", "doc", "Content pillars, platform direction and storytelling approach.", { ph: false }),
+      X("Visual Content Direction", "doc", "Product presentation, styling, composition and visual consistency.", { ph: false }),
+      F("Photography & Product Assets", "A collection of selected Dowslakers product photographs and edited visuals.", [
+    X(PHOTOS[0][1], "img", PHOTOS[0][2], { ph: false, img: DP + PHOTOS[0][0] + ".jpg" }),
+    X(PHOTOS[1][1], "img", PHOTOS[1][2], { ph: false, img: DP + PHOTOS[1][0] + ".jpg" }),
+    X(PHOTOS[2][1], "img", PHOTOS[2][2], { ph: false, img: DP + PHOTOS[2][0] + ".jpg" }),
+    X(PHOTOS[3][1], "img", PHOTOS[3][2], { ph: false, img: DP + PHOTOS[3][0] + ".jpg" }),
+    X(PHOTOS[4][1], "img", PHOTOS[4][2], { ph: false, img: DP + PHOTOS[4][0] + ".jpg" }),
+    X(PHOTOS[5][1], "img", PHOTOS[5][2], { ph: false, img: DP + PHOTOS[5][0] + ".jpg" }),
+    X(PHOTOS[6][1], "img", PHOTOS[6][2], { ph: false, img: DP + PHOTOS[6][0] + ".jpg" }),
+    X(PHOTOS[7][1], "img", PHOTOS[7][2], { ph: false, img: DP + PHOTOS[7][0] + ".jpg" })
+      ]),
+      X("Social Media Development", "doc", "Instagram, TikTok and Facebook content direction.", { ph: false }),
+      X("Brand Campaign Concepts", "doc", "Anniversary concepts, customer appreciation and brand storytelling.", { ph: false })]),
+    X("dowslakers.png", "img", "Brand image from the supplied Dowslakers photography (nameplate detail). No official logo file was supplied.", { ph: false, img: "assets/dowslakers.png" })
   ], { star: 1 }),
   X("About Olusesan Josephs", "doc", "Marketing and growth professional, project manager and founder based in Lagos, Nigeria. Contact details: add email here.", { ph: false, img: "assets/profile.jpg", about: 1 })
 ];
@@ -126,10 +185,11 @@ function renderDet() {
   if (!S.det || !x) return;
   const loc = x.path.length ? "My Drive › " + x.path.map((id) => byId(id).name).join(" › ") : "My Drive";
   const sub = x.kind === "folder" ? `<h4>Contains</h4><p>${x.kids.map((k) => esc(k.name)).join("<br>")}</p>` : "";
-  d.innerHTML = `<div class="dh">${x.kind === "folder" ? I.folder.replace("<svg", '<svg width="24" height="24" style="color:#5f6368"') : ficon(x.type, "")}<span>${esc(x.name)}</span><button class="ibtn" id="dx" aria-label="Close">${I.x}</button></div>
+  d.innerHTML = `<div class="dh">${x.kind === "folder" ? I.folder.replace("<svg", '<svg width="24" height="24" style="color:#5f6368"') : ficon(x.type, "fi")}<span>${esc(x.name)}</span><button class="ibtn" id="dx" aria-label="Close">${I.x}</button></div>
   <div class="dpv">${x.img ? `<img src="${x.img}" alt="" onerror="this.outerHTML='${icon(x).replace("<svg", "<svg width=64 height=64").replace(/'/g, "&#39;").replace(/"/g, "&quot;")}'">` : icon(x)}</div>
   <div class="db"><h4>About</h4><p>${esc(x.desc)}</p>${x.ph ? '<span class="ph">Placeholder, not yet supplied</span>' : ""}
   ${sub}<h4>Details</h4><dl><dt>Type</dt><dd>${x.kind === "folder" ? "Folder" : TYPES[x.type][0]}</dd><dt>Owner</dt><dd>Olusesan Josephs</dd><dt>Location</dt><dd>${esc(loc)}</dd><dt>Modified</dt><dd>${x.mod}</dd></dl></div>`;
+  if (x.html) { d.querySelector(".dpv").remove(); d.querySelector(".db").outerHTML = '<div class="db cs">' + x.html + "</div>"; }
   $("dx").onclick = () => { S.det = false; render(); };
 }
 function openDet(x) { S.sel = x.id; S.det = true; renderDet(); }
