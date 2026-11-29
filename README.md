@@ -1,21 +1,18 @@
 # Josef's Drive
 
-A mobile-first, Google Drive-inspired portfolio starter for Olusesan Josephs.
+A Google Drive-style portfolio for Olusesan Josephs. Plain HTML, CSS and JS. No build step, no backend.
 
 ## Files
-- `index.html` — page structure
-- `style.css` — visual system and responsive layout
-- `app.js` — folder navigation, search, grid/list switch and project preview panel
+index.html, style.css, app.js, README.md, assets/ (add profile.jpg, virtiumstack.png, washr.png, dowslakers.png)
 
-## Preview
-Open `index.html` in a browser. The page uses Google Fonts when internet access is available and falls back to system fonts otherwise.
+## Preview first (nothing goes live)
+Open the preview link Claude shared in chat. Your live site is untouched.
 
-## Before publishing
-1. Add approved project images and case-study evidence.
-2. Add a real contact email and LinkedIn URL.
-3. Add the current CV file and connect its download link.
-4. Review all project wording and confirm the Washr revenue statement.
-5. Publish the files using a public GitHub repository and GitHub Pages.
+## Replace the live site from iPhone (only after you approve)
+1. Unzip josefs-drive.zip in the Files app (tap it).
+2. Open github.com/pajoebc/Josef-s-Drive in Safari, tap the file (index.html), tap the pencil, select all, paste the new contents, Commit changes. Repeat for style.css and app.js.
+3. For new files or images: Add file > Upload files, pick from Files/Photos, name them exactly as listed above, into an assets folder.
+4. Wait about a minute, then refresh the live site.
 
-## Important
-The current project descriptions are starter copy. No unverified campaign results, client approvals or private client details have been invented.
+## Editing content
+All folders and files are in the DATA section at the top of app.js. Every item marked "Placeholder" should be replaced with real documents. Dates show the build date; change `D` or per-item `mod`.

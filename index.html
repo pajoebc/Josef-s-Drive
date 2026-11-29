@@ -1,48 +1,41 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f8fafd">
-<title>Josef's Drive | Olusesan Josephs</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<title>My Drive - Josef’s Drive</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
-  <button class="menu" id="menu" aria-label="Open menu">☰</button>
-  <a class="brand" href="#"><span class="drive-logo">◆</span><span>Josef's Drive</span></a>
-  <label class="search"><span>⌕</span><input id="search" placeholder="Search in Drive" type="search"><kbd>⌘ K</kbd></label>
-  <button class="avatar" id="profile" aria-label="Open profile">OJ</button>
+<header class="hdr">
+  <button class="ibtn" id="menuBtn" aria-label="Main menu"><svg class="ic" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
+  <div class="logo"><i><svg viewBox="0 0 87.3 78" width="40" height="36"><path fill="#0066da" d="M6.6 66.85l3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8H0c0 1.55.4 3.1 1.2 4.5z"/><path fill="#00ac47" d="M43.65 25L29.9 1.2c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 00-1.2 4.5h27.5z"/><path fill="#ea4335" d="M73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5H59.8l5.85 11.5z"/><path fill="#00832d" d="M43.65 25L57.4 1.2C56.05.4 54.5 0 52.9 0H34.4c-1.6 0-3.15.45-4.5 1.2z"/><path fill="#2684fc" d="M59.8 53H27.5L13.75 76.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z"/><path fill="#ffba00" d="M73.4 26.5l-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3L43.65 25 59.8 53h27.45c0-1.55-.4-3.1-1.2-4.5z"/></svg></i><b>Josef’s Drive</b></div>
+  <div class="search"><button class="ibtn" id="sBtn" aria-label="Search"><svg class="ic" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button><input id="q" type="search" placeholder="Search in Drive" autocomplete="off" aria-label="Search in Drive"></div>
+  <div class="sp hide-m"></div>
+  <button class="ibtn hide-m" id="aboutTop" aria-label="Details"><svg class="ic" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></button>
+  <div class="avatar" id="av"><img src="assets/profile.jpg" alt="" onerror="this.remove();document.getElementById('av').textContent='OJ'"></div>
 </header>
-<div class="shell">
-  <aside class="sidebar" id="sidebar">
-    <button class="new">＋ <span>New</span></button>
-    <p class="side-heading">WORKSPACE</p>
-    <button class="nav active" data-filter="all">▦ <span>All projects</span></button>
-    <button class="nav" data-filter="featured">☆ <span>Featured work</span></button>
-    <button class="nav" data-filter="performance">↗ <span>Performance marketing</span></button>
-    <button class="nav" data-filter="growth">⌁ <span>Growth strategy</span></button>
-    <button class="nav" data-filter="brand">▧ <span>Brand &amp; product</span></button>
-    <div class="side-bottom">
-      <p class="side-heading">PROFILE</p>
-      <button class="nav" id="about">◉ <span>About Olusesan</span></button>
-      <a class="nav" href="mailto:" id="contact">↗ <span>Contact</span></a>
-    </div>
+<div class="wrap">
+  <aside class="side" id="side">
+    <button class="new" id="newBtn"><svg class="ic" viewBox="0 0 24 24" style="color:#0b57d0"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>New</button>
+    <div id="nav"></div>
   </aside>
-  <main>
-    <div class="intro">
-      <div><p class="eyebrow">PERSONAL WORKSPACE · LAGOS, NIGERIA</p><h1>Good work, well organised.</h1><p class="sub">Selected strategy, marketing and growth work by Olusesan Josephs.</p></div>
-      <div class="profile-label"><span class="mini-avatar">OJ</span><span><b>Olusesan Josephs</b><small>Growth &amp; Marketing</small></span></div>
+  <main class="main">
+    <div class="top"><div class="crumb" id="crumb"></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="bar">
+      <div class="sort" id="sortWrap"><button id="sortBtn" style="display:flex;align-items:center;gap:4px"><span id="sortLbl">Name</span><svg viewBox="0 0 24 24" id="dirIc"><path d="M20 12l-1.41-1.41L13 16.17V4h-2v12.17l-5.58-5.59L4 12l8 8 8-8z"/></svg></button><div class="menu" id="sortMenu"></div></div>
+      <div class="sp"></div>
+      <div class="seg"><button id="vList" aria-label="List layout"><svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg></button><button id="vGrid" aria-label="Grid layout"><svg viewBox="0 0 24 24"><path d="M3 3v8h8V3H3zm6 6H5V5h4v4zm-6 4v8h8v-8H3zm6 6H5v-4h4v4zm4-16v8h8V3h-8zm6 6h-4V5h4v4zm-6 4v8h8v-8h-8zm6 6h-4v-4h4v4z"/></svg></button></div>
+      <button class="ibtn" id="infoBtn" aria-label="View details"><svg class="ic" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg></button>
     </div>
-    <div class="toolbar"><div class="crumb">My Drive <span>/</span> <b id="folderName">All projects</b></div><div class="tools"><span id="count">3 projects</span><button id="grid" class="view selected" aria-label="Grid view">▦</button><button id="list" class="view" aria-label="List view">☷</button></div></div>
-    <section><div class="section-head"><div><small>YOUR FILES</small><h2 id="heading">All projects</h2></div><span class="sort">Name⌄</span></div><div id="projects" class="projects"></div><div id="empty" class="empty" hidden><h3>No matching files</h3><p>Try another search or folder.</p></div></section>
-    <section class="about-card"><span class="mini-avatar big">OJ</span><div><small>THE PERSON BEHIND THE FILES</small><h2>Olusesan Josephs</h2><p>Growth and marketing professional working across performance marketing, audience strategy, business growth, client acquisition and online brand development.</p></div><button id="viewProfile">View profile ↗</button></section>
-    <footer>JOSEF'S DRIVE · OLUSESAN JOSEPHS <span>Selected work and working notes.</span></footer>
+    <div class="content" id="content"></div>
   </main>
+  <aside class="det" id="det"></aside>
 </div>
-<div class="shade" id="shade"></div><aside class="preview" id="preview"><div class="preview-head"><small>PROJECT FILE</small><button id="close">×</button></div><div id="details" class="details"></div></aside>
-<div class="modal" id="modal"><div class="modal-card"><button id="modalClose">×</button><span class="mini-avatar big">OJ</span><h2>Olusesan Josephs</h2><p class="blue">Growth &amp; Marketing · Lagos, Nigeria</p><p>I work across performance marketing, audience strategy, business growth, client acquisition and online brand development. Josef's Drive documents selected projects, decisions and outcomes.</p><p class="note">Your profile photo will replace these initials when you provide the image.</p></div></div>
+<button class="fab" id="fab"><svg class="ic" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>New</button>
+<div class="scrim" id="scrim"></div>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>
