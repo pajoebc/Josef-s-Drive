@@ -143,3 +143,17 @@ h3{font-size:14px;font-weight:500;color:var(--tx2);margin:12px 0}
 .cs-flow{display:flex;flex-direction:column;align-items:stretch;text-align:center}
 .cs-flow span{background:var(--act);color:#041e49;border-radius:16px;padding:10px;font-size:13px;font-weight:500}
 .cs-flow i{font-style:normal;color:var(--bl);line-height:22px}
+
+/* Washr counter (additive) */
+.wc{background:#0b2a5b;border-radius:16px;padding:28px 16px 24px;text-align:center;color:#fff;margin:0 0 16px}
+.wc-n{font-size:44px;line-height:52px;font-weight:300;letter-spacing:-.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wc-n span{color:#f2c14e}
+.wc-l{height:1px;width:64px;background:#f2c14e;margin:14px auto 16px}
+.wc-s{font-size:12px;line-height:18px;letter-spacing:1.6px;font-weight:500;color:#d3e3fd}
+.wc-s2{color:#f2c14e;margin-top:6px}
+.wc-run .wc-l{transform:scaleX(0)}
+.wc-run.wc-go .wc-l{transform:scaleX(1);transition:transform 2.6s cubic-bezier(.22,.61,.36,1)}
+.wc-run .wc-s{opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}
+.wc-run.wc-a .wc-s1,.wc-run.wc-b .wc-s2{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.wc-run .wc-l,.wc-run .wc-s{transition:none}}
+@media(min-width:900px){.content .wc{padding:40px 16px 34px}.content .wc-n{font-size:72px;line-height:80px}}

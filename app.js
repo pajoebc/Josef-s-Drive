@@ -125,6 +125,100 @@ const CASE_V = H("VIRTIUMSTACK") + `<h2 class="cs-h">Building a Growth &amp; Inf
   BX("Event plan", "Audience: business owners, creators and digital marketers. Content: content strategy, viral architecture, paid advertising and social media management. Mentorship and professional referral opportunities.") +
   BX("Planned targets", "A promotional budget of ₦15,000 over nine days, with a target of 60 registrations and 10 volunteers.");
 
+/* Washr content */
+const WC = [
+  ["washr-creative-01-myth-vs-fact-new-clothes.png", "Creative 1: “Monday, Do you know?” Myth and fact on washing new clothes."],
+  ["washr-creative-02-save-time-save-money.png", "Creative 2: “Use Washr. Save time, save money.”"],
+  ["washr-creative-03-real-people-real-convenience.png", "Creative 3: “Real people. Real time. Real convenience.” with a customer’s chat."],
+  ["washr-creative-04-your-time-small-things.png", "Creative 4: “Your time was never meant for small things.”"],
+  ["washr-creative-05-monday-tip-jeans.png", "Creative 5: “Monday Tip: your jeans don’t need washing after every wear.”"]
+];
+const WS = [
+  ["washr-calculator-01-landing.png", "Calculator landing page"],
+  ["washr-calculator-02-shirts.png", "Question: how many shirts do you own?"],
+  ["washr-calculator-03-dresses-suits.png", "Question: how many dresses or suits do you own?"],
+  ["washr-calculator-04-trousers.png", "Question: how many pants or trousers do you own?"],
+  ["washr-calculator-05-dry-cleaning.png", "Question: how often do you dry clean per month?"],
+  ["washr-calculator-06-lagos-area.png", "Question: where do you live in Lagos?"],
+  ["washr-calculator-07-calculating.png", "Calculating screen"],
+  ["washr-calculator-08-result.png", "Result and breakdown"],
+  ["washr-calculator-09-survey-form.png", "Survey form"]
+];
+const wpic = (a, i, cap) => `<figure class="cs-fig"><img src="./${a[i][0]}" alt="${a[i][1]}" loading="lazy"><figcaption>${cap === undefined ? a[i][1] : cap}</figcaption></figure>`;
+const CALC = "https://washr-sigma.vercel.app/calculator";
+const COUNTER = `<div class="wc"><div class="wc-n">₦3.8m<span>+</span></div><div class="wc-l"></div><div class="wc-s wc-s1">GENERATED IN THE FIRST 60 DAYS</div><div class="wc-s wc-s2">₦0 SPENT ON PAID ADVERTISING</div></div>`;
+function washrCounter(root) {
+  const c = root.querySelector(".wc");
+  if (!c || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+  const n = c.querySelector(".wc-n");
+  const fin = n.innerHTML;
+  c.classList.add("wc-run");
+  n.textContent = "₦0";
+  const T = 2800, t0 = performance.now() + 400;
+  const ease = (p) => 1 - Math.pow(1 - p, 4);
+  requestAnimationFrame(() => c.classList.add("wc-go"));
+  (function tick(now) {
+    if (!c.isConnected) return;
+    const p = Math.min(1, Math.max(0, (now - t0) / T));
+    if (p < 1) { n.textContent = "₦" + Math.round(3800000 * ease(p)).toLocaleString("en-US"); requestAnimationFrame(tick); return; }
+    n.innerHTML = fin;
+    setTimeout(() => c.classList.add("wc-a"), 250);
+    setTimeout(() => c.classList.add("wc-b"), 900);
+  })(performance.now());
+}
+
+const SURVEY = "Washr used a survey form to test market availability and validate demand. It collected a name, phone number, pickup address and preferred pickup time. It was a market-validation exercise.";
+const MVP = "The Washr MVP is in production. It will go live as soon as it is ready.";
+
+const W_CASE = COUNTER + H("WASHR TECHNOLOGIES") + `<h2 class="cs-h">Laundry pickup and delivery for Lagos</h2>` +
+  T("Washr Technologies Limited is a laundry pickup and delivery business. It started in Gbagada and Yaba, Lagos, with its digital presence on WordPress and Truehost. Its founder is Olusesan Josephs.") +
+  H("THE PROPOSITION") +
+  T("Washr’s proposition rests on vetted and approved laundromat partners, free pickup and delivery, a 48-hour turnaround, and payment supported by escrow with a 100% money-back guarantee.") +
+  H("MARKETING") +
+  T("Washr’s marketing included numerous static creatives and animated videos. The creatives below are selected examples from that wider collection. They teach, they make the case for saving time and money, and one shows a real customer’s chat. Each carries the same link.") +
+  wpic(WC, 1, WC[1][1]) + wpic(WC, 2, WC[2][1]) +
+  H("MARKET VALIDATION") +
+  T(SURVEY) +
+  H("THE CALCULATOR") +
+  T("Washr built a live calculator that works out what bad laundry costs a Lagos professional each year. It asks five questions, shows a breakdown, and leads to the survey form.") +
+  wpic(WS, 0, "The calculator opens with a promise of an answer in 60 seconds.") + wpic(WS, 7, "The result screen with its breakdown.") + wpic(WS, 8, "The survey form behind the Book Now button.") +
+  BX("Try it", `<a href="${CALC}" target="_blank" rel="noopener">Open the live Washr calculator</a>`) +
+  H("THE MVP") +
+  T(MVP) +
+  H("RESULT") +
+  T("In its first 60 days Washr generated ₦3.8m+ in revenue, with ₦0 spent on paid advertising.");
+
+const W_BUILD = H("BUSINESS BUILDING") +
+  T("Washr Technologies Limited is a laundry pickup and delivery business. It began in two Lagos neighbourhoods, Gbagada and Yaba, and its first digital infrastructure ran on WordPress and Truehost.") +
+  H("THE PROPOSITION") +
+  UL(["Vetted and approved laundromat partners that meet Washr’s quality standards.", "Free pickup and delivery.", "A 48-hour turnaround.", "Payment supported by escrow, with a 100% money-back guarantee."]) +
+  H("MARKET VALIDATION") +
+  T(SURVEY) +
+  H("THE MVP") +
+  T(MVP);
+
+const W_MKT = H("MARKETING &amp; GROWTH") +
+  T("Washr’s marketing included numerous static creatives and animated videos. The five below are selected examples from that wider collection. Two carry a Monday label, one a myth and fact post and the other a washing tip. The others make the case for saving time and money, show a customer’s own chat, and ask people to stop spending attention on small chores. Each of these examples carries the money-back escrow and vetted partner assurances and the same link.") +
+  wpic(WC, 0) + wpic(WC, 1) + wpic(WC, 2) + wpic(WC, 3) + wpic(WC, 4) +
+  T("The first 60 days ran with ₦0 spent on paid advertising.") +
+  H("B2B GROUNDWORK") +
+  T("A B2B sales strategy was also developed for Washr: cold email templates for six industry sectors, an 826-company Lagos target list, a contact research method and customer re-engagement messaging.");
+
+const W_LEAD = H("LEAD GENERATION: THE WASHR CALCULATOR") +
+  T("The calculator puts a number on what poor laundry costs a Lagos professional, then leads that person to a survey form. Its landing page promises an answer in 60 seconds and states that over 5,000 Lagos professionals have checked their number.") +
+  BX("Live calculator", `<a href="${CALC}" target="_blank" rel="noopener">Open the live Washr calculator</a>`) +
+  H("THE JOURNEY") +
+  UL(["<b>Landing.</b> “How much are you losing to bad laundry?” and a Calculate Now button.", "<b>Five questions.</b> Shirts, dresses or suits, pants or trousers, dry cleans per month, and the area of Lagos the person lives in.", "<b>Calculation.</b> A short screen shows the report being built.", "<b>Result.</b> A yearly loss figure with a breakdown into ruined clothes, time wasted and hidden costs, and a ten-year total.", "<b>Survey.</b> A Book Now button opens the survey form for name, phone number, pickup address and preferred pickup time.", "<b>Sharing.</b> The result can be shared by WhatsApp or on X."]) +
+  H("THE SURVEY") +
+  T(SURVEY) +
+  wpic(WS, 0) + wpic(WS, 1) + wpic(WS, 4) + wpic(WS, 5) + wpic(WS, 6) + wpic(WS, 7) + wpic(WS, 8) +
+  H("THE MVP") +
+  T(MVP);
+
+const W_RES = COUNTER + H("RESULTS") +
+  UL(["<b>₦3.8m+</b> generated in revenue in the first 60 days.", "<b>₦0</b> spent on paid advertising in the same period."]) +
+  T("The work behind the result sits in the other Washr folders: selected marketing creatives, the live calculator with its screenshots, and the survey form it leads to.") + wpic(WC, 2);
+
 const ROOT = [
   F("VirtiumStack", "Role: Lead | Growth & Marketing Strategist. A Growth & Influence Ecosystem: performance marketing, audience segmentation, advertising strategy, cold outreach, prospect research, email-list building, client acquisition and growth strategy.", [
     X("VirtiumStack Case Study", "doc", "VirtiumStack: Building a Growth & Influence Ecosystem.", { ph: false, html: CASE_V, img: "./virtiumstack-creative-02-spend-another-naira.jpg" }),
@@ -148,16 +242,23 @@ const ROOT = [
       X("Creative 4: Borrow Money for Ads", "img", "Hook: " + VC[3][1], { ph: false, img: "./" + VC[3][0] })]),
     X("virtiumstack.png", "img", "VirtiumStack brand image, taken from the Audience Targeting Template creatives.", { ph: false, img: "./virtiumstack.png" })
   ], { star: 1 }),
-  F("Washr", "Role: Founder & Head of Marketing and Growth. Business building, marketing strategy, growth, demand generation, DTM strategy and calculator implementation as a lead-generation strategy.", [
-    X("Washr Case Study", "doc", "Key business result: ₦3.8 million generated within the first 60 days. This is a business-wide figure and not attributed solely to advertising.", { ph: false }),
-    F("Business Building", "Building the business.", [X("Business Model Overview", "doc", PH), X("Launch Plan", "doc", PH)]),
-    F("Marketing & Growth", "Strategy and demand generation.", [
-      X("Marketing Strategy", "doc", PH), X("Demand Generation", "doc", PH), X("DTM Strategy", "doc", PH)]),
-    F("Lead Generation", "Calculator as a lead-generation strategy.", [
-      X("Calculator Implementation", "doc", PH), X("Calculator Screenshots", "img", PH)]),
-    F("Results", "Outcomes and evidence.", [X("First 60 Days Summary", "pdf", "₦3.8 million generated within the first 60 days. Add supporting breakdown here.")]),
-    X("washr.png", "img", "Logo asset slot. Add assets/washr.png.", { img: "assets/washr.png" })
-  ], { star: 1 }),
+  F("Washr", "Role: Founder & Head of Marketing and Growth. Business building, marketing and growth, and a lead-generation calculator for a laundry pickup and delivery business in Lagos.", [
+    X("Washr Case Study", "doc", "From a Lagos laundry pickup and delivery business to ₦3.8m+ generated in the first 60 days.", { ph: false, html: W_CASE, run: washrCounter, img: "./" + WC[2][0] }),
+    F("Business Building", "Washr’s proposition, market validation and MVP.", [
+      X("Business Overview", "doc", "The proposition, the market-validation survey and the MVP.", { ph: false, html: W_BUILD })]),
+    F("Marketing & Growth", "Selected marketing creatives and the B2B sales groundwork.", [
+      X("Marketing Overview", "doc", "Selected creative examples and the B2B groundwork.", { ph: false, html: W_MKT, img: "./" + WC[1][0] }),
+      ...WC.map((c) => X(c[1].split(":")[0], "img", c[1], { ph: false, img: "./" + c[0] }))]),
+    F("Lead Generation", "The Washr calculator: what it does, how it leads to the survey, and screenshots of the live tool.", [
+      X("Calculator Overview", "doc", "How the calculator works and how it leads to the survey.", { ph: false, html: W_LEAD, img: "./" + WS[7][0] }),
+      X("Washr Calculator (live)", "doc", "The live calculator. Open it to try it.", { ph: false, file: CALC }),
+      F("Calculator Screenshots", "Screenshots of the live calculator, from landing page to survey form.", WS.map((s, i) => X("Calculator " + (i + 1) + ": " + s[1], "img", s[1], { ph: false, img: "./" + s[0] })))]),
+    F("Results", "Documented results.", [
+      X("Results Summary", "doc", "₦3.8m+ generated in the first 60 days. ₦0 spent on paid advertising.", { ph: false, html: W_RES }),
+      X("Washr Case Study (PDF)", "pdf", "The Washr case study and supporting report.", { ph: false, file: "./washr-case-study.pdf" }),
+      X("Washr Performance Figures", "sheet", "Revenue, paid advertising spend and business facts.", { ph: false, file: "./washr-performance-figures.xlsx" })]),
+    X("washr.png", "img", "Washr brand image, taken from the original marketing creatives. No standalone logo file has been supplied.", { ph: false, img: "./washr.png" })
+  ], { star: 1, banner: COUNTER }),
   F("Dowslakers", "Role: Marketing and Growth Consultant, Contract Engagement. Started September 2026. Online brand repositioning, online growth strategy, media development and marketing development.", [
     X("Dowslakers | Brand & Digital Growth Engagement", "doc", "Visual case study of the strategic scope and work developed during the engagement. No unverified performance results are claimed.", { ph: false, html: CASE, img: DP + PHOTOS[2][0] + ".jpg" }),
     F("Brand Positioning", "Premium brand positioning, customer definition, product architecture and messaging developed to strengthen Dowslakers’ identity in the Nigerian menswear market.", [
@@ -267,6 +368,8 @@ function render() {
   } else {
     c.innerHTML = `<table class="list"><tr><th>Name</th><th class="hide-m">Owner</th><th class="hide-m">Last modified</th><th class="hide-m">File size</th></tr>${list.map((x) => `<tr class="r${S.sel === x.id ? " sel" : ""}" data-id="${x.id}"><td><div class="nm">${icon(x)}<span>${esc(x.name)}</span></div></td><td class="hide-m">me</td><td class="hide-m">${x.mod}</td><td class="hide-m">${SIZE(x)}</td></tr>`).join("")}</table>`;
   }
+  const bf = S.sec === "drive" && !S.q && S.path.length === 1 && byId(S.path[0]).banner ? byId(S.path[0]) : null;
+  if (bf) { const fresh = S.wb !== bf.id; S.wb = bf.id; c.insertAdjacentHTML("afterbegin", bf.banner); if (fresh) washrCounter(c); } else S.wb = null;
   renderDet();
 }
 function thumb(x) {
@@ -284,6 +387,7 @@ function renderDet() {
   <div class="db"><h4>About</h4><p>${esc(x.desc)}</p>${x.ph ? '<span class="ph">Placeholder, not yet supplied</span>' : ""}
   ${sub}<h4>Details</h4><dl><dt>Type</dt><dd>${x.kind === "folder" ? "Folder" : TYPES[x.type][0]}</dd><dt>Owner</dt><dd>Olusesan Josephs</dd><dt>Location</dt><dd>${esc(loc)}</dd><dt>Modified</dt><dd>${x.mod}</dd></dl></div>`;
   if (x.html) { d.querySelector(".dpv").remove(); d.querySelector(".db").outerHTML = '<div class="db cs">' + x.html + "</div>"; }
+  if (x.run) x.run(d);
   if (x.file) d.querySelector(".db").insertAdjacentHTML("beforeend", `<h4>File</h4><p><a href="${x.file}" target="_blank" rel="noopener">Open ${esc(x.name)}</a></p>`);
   $("dx").onclick = () => { S.det = false; render(); };
 }
