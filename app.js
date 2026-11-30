@@ -219,6 +219,105 @@ const W_RES = COUNTER + H("RESULTS") +
   UL(["<b>₦3.8m+</b> generated in revenue in the first 60 days.", "<b>₦0</b> spent on paid advertising in the same period."]) +
   T("The work behind the result sits in the other Washr folders: selected marketing creatives, the live calculator with its screenshots, and the survey form it leads to.") + wpic(WC, 2);
 
+/* About, CV, contact and opportunity flow */
+const PHOTO = "./olusesan-josephs-profile.jpg";
+const CVFILE = "./olusesan-josephs-cv.pdf";
+const CONTACT = {
+  phone: "+2348108424295", phoneLabel: "+234 810 8424 295",
+  email: "olusesanakinyokun1@gmail.com",
+  x: "https://x.com/pajoebc", xLabel: "@pajoebc",
+  linkedin: "https://www.linkedin.com/in/olusesan-akinyokun-8448a5277"
+};
+const IC = {
+  call: '<svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>',
+  x: '<svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+  li: '<svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+  card: '<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>'
+};
+const CONTACT_CARD = () => `<div class="ct"><div class="ct-h">Contact Me</div>
+  <a class="ct-r" href="tel:${CONTACT.phone}">${IC.call}<span><b>Call</b>${CONTACT.phoneLabel}</span></a>
+  <a class="ct-r" href="mailto:${CONTACT.email}">${IC.mail}<span><b>Email</b>${CONTACT.email}</span></a>
+  ${CONTACT.linkedin ? `<a class="ct-r" href="${CONTACT.linkedin}" target="_blank" rel="noopener">${IC.li}<span><b>LinkedIn</b>Olusesan Akinyokun</span></a>` : ""}
+  <a class="ct-r" href="${CONTACT.x}" target="_blank" rel="noopener">${IC.x}<span><b>X</b>${CONTACT.xLabel}</span></a>
+  <button class="ct-r" data-vcard="1">${IC.card}<span><b>Save contact</b>Add Olusesan to your contacts</span></button></div>`;
+
+const ABOUT_DOC = `<figure class="cs-fig"><img src="${PHOTO}" alt="Olusesan Josephs" style="width:auto;max-width:100%;max-height:420px;margin:0 auto"></figure>` +
+  H("ABOUT OLUSESAN JOSEPHS") + `<h2 class="cs-h">Marketing and growth, built from the ground up</h2>` +
+  T("I am a marketing and growth professional based in Lagos, with more than seven years of experience across technology, consumer services, healthcare, education and hospitality. I lead growth and marketing strategy at VirtiumStack and I founded Washr Technologies, where I head marketing and growth. My work sits where research meets execution. I study a market until I understand why people buy, then build the campaigns, content and customer journeys that act on it.") +
+  H("HOW I GOT HERE") +
+  T("My first marketing role was an internship at Amazing Grace Universal School in Idanre, in 2018 and 2019. The school had almost no online presence, so I built its website and social profiles, set up its Google Business listing and put foundational SEO in place. I also created digital enrolment campaigns.") +
+  T("In 2020 I started growing a WhatsApp-based cryptocurrency marketplace at Pajoehub Digital Services. Trust was the hard problem. Through educational content, social proof and referrals I acquired more than 500 users, over 60% of them through referrals, without paid advertising. I also developed the onboarding and customer communication sequences that reduced friction and supported conversion.") +
+  T("From October 2022 to November 2024 I was Marketing & Customer Acquisition Lead at JOAA Laundromat, a neighbourhood laundry service in Lagos. Grassroots marketing and community engagement took its customer base from zero to more than 85 monthly active customers in 12 months, with retention above 70% and more than half of new customers coming by referral. I managed a team of five.") +
+  T("In 2025 I worked as Digital Marketer at Prisms Healthcare, a radiology and pathology diagnostic centre. I built digital marketing plans for services such as CT scans, digital mammography and X-ray imaging, produced educational content that made clinical services easier for non-technical audiences to understand, and worked with clinical colleagues so that every marketing claim matched the service’s real capabilities and medical standards. That August I also consulted for Afemai Wonder City, a cinema, restaurant and lounge in Auchi. I analysed its sales and market conditions and presented findings and a marketing roadmap to its Board of Directors.") +
+  H("THE BUSINESSES I BUILD AND GROW") +
+  T("<b>Washr Technologies Limited.</b> I founded Washr in August 2025 and lead its marketing and growth. It is a laundry pickup and delivery business in Lagos with escrow-protected payment. In its first 60 days it generated ₦3.8m+ in revenue with ₦0 spent on paid advertising, through organic content, positioning, WhatsApp, social media and referrals. The business has a 60% repeat rate and a 4.8/5 customer satisfaction rating. I built its service positioning and created a lead-generation calculator that shows Lagos professionals what bad laundry costs them. I also developed B2B marketing initiatives for corporate clients, with a projected ₦180 million annual revenue opportunity across five signed contracts, and prepared partnership and investor materials that led to meetings with Moniepoint MFB and Paystack. The Washr MVP is in production and will go live as soon as it is ready.") +
+  T("<b>VirtiumStack.</b> VirtiumStack is a growth and influence business, and I lead its marketing strategy, brand positioning and growth work. It runs on one method, Diagnose, Prescribe, Execute, and one belief: influence is a skill, growth is a system and success can be engineered. Its Audience Targeting Template campaign reached more than 163,500 people for less than ₦200,000. I also initiated POST TO PROFIT, a digital marketing education programme for entrepreneurs and young people.") +
+  T("<b>Dowslakers.</b> Since September 2026 I have been a contract Growth Strategy Consultant for Dowslakers, a premium ready-made menswear brand, through VirtiumStack. I developed a 90-day digital growth strategy from research into its market, audience and competitors, defined its target customer and positioning, set content direction for Instagram, TikTok and Facebook, and mapped the customer journey from social discovery through WhatsApp guidance to purchase.") +
+  H("HOW I WORK") +
+  T("I start with the customer. Before I choose a channel I want to know who is buying, what worries them and where they already spend their attention. Much of my work has been in low-budget, low-trust markets, so I rely on what earns belief: useful content, visible proof and referrals. I follow the research with a plan that someone can carry out, and I have presented those plans to business owners, boards and senior stakeholders.") +
+  T("Project management is part of the job. I coordinate delivery across content, audience development and acquisition, and I am working towards my Project Management Professional (PMP) certification.") +
+  H("WHAT I BRING") +
+  UL(["Marketing strategy and planning", "Product positioning and messaging", "Customer and market research", "Customer acquisition and retention", "Growth strategy", "Digital campaign planning and execution", "Content and social media strategy", "Customer journey and conversion", "SEO", "Community growth and partnerships", "B2B marketing and lead generation", "Marketing analytics", "Stakeholder and project management"]) +
+  T("Tools I work with include Meta Business Suite, Meta Ads Manager, Google Analytics, Google Search Console, Google Workspace, Canva, WhatsApp Business and Notion.") +
+  H("EDUCATION") +
+  UL(["B.Sc. Microbiology, Lagos State University (LASU), 2020 to 2024", "Project Management Professional (PMP) certification, in progress"]) +
+  H("WHERE I AM HEADED") +
+  T("I want to keep building and growing businesses that need a clear strategy and someone who will carry it out. I am open to client projects, employment and referrals. The + New button is the quickest way to start any of them.");
+
+const CV_DOC = `<p class="cs-p"><a class="ab-btn" href="${CVFILE}" target="_blank" rel="noopener">Open CV</a> <a class="ab-btn" href="${CVFILE}" download="Olusesan-Josephs-CV.pdf">Download CV</a></p>` +
+  `<figure class="cs-fig"><img src="./olusesan-josephs-cv-page-1.jpg" alt="CV page 1" loading="lazy"><figcaption>Page 1</figcaption></figure>` +
+  `<figure class="cs-fig"><img src="./olusesan-josephs-cv-page-2.jpg" alt="CV page 2" loading="lazy"><figcaption>Page 2</figcaption></figure>`;
+
+const ABOUT_PAGE = () => `<div class="ab"><div class="ab-hero"><img class="ab-ph" src="${PHOTO}" alt="Olusesan Josephs"><div class="ab-t"><div class="cs-k">ABOUT</div><h2 class="ab-n">Olusesan Josephs</h2><p class="cs-p">Marketing &amp; Growth Lead based in Lagos. I build customer acquisition, brand positioning and growth for businesses that need a clear strategy and someone to carry it out.</p>${CONTACT_CARD()}</div></div><h3>Documents</h3><div class="grid">${ROOT.filter((x) => x.about).map((x) => `<div class="card${S.sel === x.id ? " sel" : ""}" data-id="${x.id}"><div class="pv">${thumb(x)}</div><div class="ft">${ficon(x.type)}<span>${esc(x.name)}</span></div></div>`).join("")}</div></div>`;
+
+/* Opportunity flow */
+const OPP = [
+  ["hire", "Hire me for a project", "For businesses, founders and individuals interested in engaging my services.", "Hire request"],
+  ["job", "Discuss an employment opportunity", "For recruiters, hiring managers and organisations interested in employing me.", "Employment opportunity"],
+  ["refer", "Refer me for an opportunity", "For people who want to recommend me for a job, contract, collaboration or professional gig.", "Referral"]
+];
+function closeNew() { const m = document.getElementById("md"); if (m) m.remove(); }
+function openNew(type) {
+  closeNew();
+  const o = OPP.find((x) => x[0] === type);
+  const m = document.createElement("div");
+  m.id = "md"; m.className = "md-scrim";
+  m.innerHTML = `<div class="md" role="dialog" aria-modal="true" aria-label="New opportunity"><div class="md-h"><span>${o ? esc(o[1]) : "How can I help?"}</span><button class="ibtn" data-md="x" aria-label="Close">${I.x}</button></div>` +
+    (o ? `<form class="md-f" novalidate>
+      <label>Your name<input name="n" autocomplete="name"></label>
+      <label>Email address<input name="e" type="email" autocomplete="email"></label>
+      <label>Organisation (if applicable)<input name="o" autocomplete="organization"></label>
+      <label>${type === "refer" ? "Describe the opportunity and who it is with" : "Describe the opportunity"}<textarea name="d" rows="4"></textarea></label>
+      <p class="md-m" id="mdm">Your email app will open with this message ready to send. Nothing is sent until you send it from your email app.</p>
+      <div class="md-b"><button type="button" class="md-s" data-md="back">Back</button><button type="button" class="md-s" data-md="copy">Copy message</button><a class="md-p" id="mds" href="#">Open email</a></div></form>`
+    : OPP.map((x) => `<button class="md-o" data-md="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join("")) + `</div>`;
+  document.body.appendChild(m);
+  if (!o) return;
+  const f = m.querySelector("form"), a = m.querySelector("#mds");
+  const build = () => {
+    const v = (k) => f.elements[k].value.trim();
+    const subject = `[${o[3]}] ${v("n") || "Enquiry"}${v("o") ? " | " + v("o") : ""}`;
+    const body = `Type: ${o[1]}\nName: ${v("n")}\nEmail: ${v("e")}\nOrganisation: ${v("o") || "Not provided"}\n\n${v("d")}`;
+    return { subject, body, ok: !!(v("n") && /^\S+@\S+\.\S+$/.test(v("e")) && v("d")) };
+  };
+  const sync = () => { const r = build(); a.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(r.subject) + "&body=" + encodeURIComponent(r.body); return r; };
+  f.addEventListener("input", sync); sync();
+  a.addEventListener("click", (e) => { if (!sync().ok) { e.preventDefault(); document.getElementById("mdm").textContent = "Please add your name, a valid email address and a short description first."; document.getElementById("mdm").classList.add("md-e"); } });
+  m.querySelector('[data-md="copy"]').onclick = () => { const r = sync(); if (!r.ok) { document.getElementById("mdm").textContent = "Please add your name, a valid email address and a short description first."; return; } const t = "To: " + CONTACT.email + "\nSubject: " + r.subject + "\n\n" + r.body; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { document.getElementById("mdm").textContent = "Message copied. Paste it into an email to " + CONTACT.email + "."; }, () => { document.getElementById("mdm").textContent = "Copying is not available here. Use Open email instead."; }); };
+  f.elements.n.focus();
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-md],[data-vcard]"); if (!t) return;
+  if (t.dataset.vcard) {
+    const v = "BEGIN:VCARD\nVERSION:3.0\nFN:Olusesan Josephs\nN:Josephs;Olusesan;;;\nTITLE:Marketing & Growth Lead\nTEL;TYPE=CELL:" + CONTACT.phone + "\nEMAIL:" + CONTACT.email + "\nURL:" + CONTACT.x + "\nEND:VCARD\n";
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = "Olusesan-Josephs.vcf"; document.body.appendChild(a); a.click(); a.remove(); return;
+  }
+  const k = t.dataset.md;
+  if (k === "x") closeNew(); else if (k === "back") openNew(); else if (k !== "copy") openNew(k);
+});
+document.addEventListener("click", (e) => { if (e.target.id === "md") closeNew(); });
+
 const ROOT = [
   F("VirtiumStack", "Role: Lead | Growth & Marketing Strategist. A Growth & Influence Ecosystem: performance marketing, audience segmentation, advertising strategy, cold outreach, prospect research, email-list building, client acquisition and growth strategy.", [
     X("VirtiumStack Case Study", "doc", "VirtiumStack: Building a Growth & Influence Ecosystem.", { ph: false, html: CASE_V, img: "./virtiumstack-creative-02-spend-another-naira.jpg" }),
@@ -289,7 +388,8 @@ const ROOT = [
       X("Brand Campaign Concepts", "doc", "Anniversary concepts, customer appreciation and brand storytelling.", { ph: false })]),
     X("dowslakers.png", "img", "Brand image from the supplied Dowslakers photography (nameplate detail). No official logo file was supplied.", { ph: false, img: "./dowslakers.png" })
   ], { star: 1 }),
-  X("About Olusesan Josephs", "doc", "Marketing and growth professional, project manager and founder based in Lagos, Nigeria. Contact details: add email here.", { ph: false, img: "assets/profile.jpg", about: 1 })
+  X("About Olusesan Josephs", "doc", "A professional profile: career, businesses, approach and direction.", { ph: false, html: ABOUT_DOC, img: PHOTO, about: 1 }),
+  X("Olusesan Josephs | CV", "pdf", "Curriculum vitae. Open it to read or download it.", { ph: false, html: CV_DOC, img: "./olusesan-josephs-cv-page-1.jpg", about: 1 })
 ];
 
 /* ---------- helpers ---------- */
@@ -359,7 +459,7 @@ function render() {
   $("infoBtn").classList.toggle("on", S.det);
   const list = current();
   const c = $("content");
-  if (S.sec === "about" && !S.q) { c.innerHTML = ""; openDet(ROOT[3]); return; }
+  if (S.sec === "about" && !S.q) { c.innerHTML = ABOUT_PAGE(); renderDet(); return; }
   if (!list.length) { c.innerHTML = `<div class="empty">${S.q ? "No results for “" + esc(S.q) + "”" : "This folder is empty"}</div>`; renderDet(); return; }
   if (S.view === "grid") {
     const fo = list.filter((x) => x.kind === "folder"), fi = list.filter((x) => x.kind === "file");
@@ -428,7 +528,7 @@ $("aboutTop").onclick = () => { S.sec = "about"; render(); };
 $("q").oninput = (e) => { S.q = e.target.value.trim(); S.sec = S.q ? "drive" : S.sec; render(); };
 $("menuBtn").onclick = () => { $("side").classList.add("open"); $("scrim").classList.add("open"); };
 $("scrim").onclick = side;
-const newAction = () => { side(); S.sec = "about"; S.q = ""; render(); };
+const newAction = () => { side(); openNew(); };
 $("newBtn").onclick = newAction; $("fab").onclick = newAction;
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { S.det = false; side(); render(); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeNew(); S.det = false; side(); render(); } });
 render();
