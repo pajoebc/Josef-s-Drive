@@ -1,0 +1,6 @@
+Optional: paste into Jotform > Form Designer > Styles > Inject CSS (Advanced).
+It hides the form's own heading, because the popup already shows "Join my newsletter", and makes the form background transparent so it sits on the frosted glass.
+
+html, body, .supernova, .supernova .form-all { background: transparent !important; }
+.form-all { box-shadow: none !important; border: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
+.form-header-group { display: none !important; }

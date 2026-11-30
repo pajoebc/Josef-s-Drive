@@ -564,3 +564,47 @@ const newAction = () => { side(); openNew(); };
 $("newBtn").onclick = newAction; $("fab").onclick = newAction;
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeNew(); S.det = false; side(); render(); } });
 render();
+
+/* Newsletter popup: opens 5 seconds after the interface is visible */
+(function () {
+  const FORM = "263336701654053", FORM_URL = "https://form.jotform.com/" + FORM;
+  const get = () => { try { return sessionStorage.getItem("jd-nl"); } catch (e) { return null; } };
+  const set = (v) => { try { sessionStorage.setItem("jd-nl", v); } catch (e) {} };
+  let opened = false, prevFocus = null;
+  function close(flag) {
+    const m = document.getElementById("nl"); if (!m) return;
+    m.remove(); document.removeEventListener("keydown", onKey); window.removeEventListener("message", onMsg);
+    if (flag && get() !== "done") set(flag);
+    if (prevFocus && prevFocus.focus) prevFocus.focus();
+  }
+  function onKey(e) { if (e.key === "Escape") close("closed"); }
+  function onMsg(e) {
+    if (e.origin !== "https://form.jotform.com" || typeof e.data !== "string") return;
+    const a = e.data.split(":");
+    if (a[0] === "setHeight" && (!a[2] || a[2] === FORM)) { const f = document.querySelector("#nl iframe"); if (f && +a[1] > 0) f.style.height = Math.min(+a[1], 520) + "px"; }
+  }
+  function open(tries) {
+    if (opened || get()) return;
+    if (document.getElementById("md") && tries < 3) { setTimeout(() => open(tries + 1), 5000); return; }
+    opened = true; prevFocus = document.activeElement;
+    const m = document.createElement("div"); m.id = "nl"; m.className = "nl-scrim";
+    m.innerHTML = `<div class="nl" role="dialog" aria-modal="true" aria-labelledby="nlt" tabindex="-1"><button class="nl-x" aria-label="Close" type="button">${I.x}</button><h2 class="nl-t" id="nlt">Join my newsletter</h2><p class="nl-p">Want to work together on your marketing? Or just want practical insights on product marketing and performance marketing? Either way, leave your email address below.</p><div class="nl-f"><iframe title="Join my newsletter" src="${FORM_URL}" allow="clipboard-write"></iframe></div></div>`;
+    document.body.appendChild(m);
+    const box = m.firstChild, ifr = m.querySelector("iframe"); let loads = 0, ok = false;
+    ifr.addEventListener("load", () => { ok = true; loads++; if (loads > 1) set("done"); });
+    setTimeout(() => { if (!ok && document.getElementById("nl")) { const p = document.createElement("p"); p.className = "nl-e"; p.innerHTML = `The form could not load. <a href="${FORM_URL}" target="_blank" rel="noopener">Open it in a new tab</a>.`; m.querySelector(".nl-f").appendChild(p); } }, 10000);
+    m.querySelector(".nl-x").addEventListener("click", () => close("closed"));
+    m.addEventListener("click", (e) => { if (e.target === m) close("closed"); });
+    document.addEventListener("keydown", onKey); window.addEventListener("message", onMsg);
+    box.focus();
+  }
+  let started = false;
+  const start = () => { if (started) return; started = true; setTimeout(() => open(0), 5000); };
+  const intro = document.getElementById("intro");
+  if (!intro || getComputedStyle(intro).display === "none") start();
+  else {
+    intro.addEventListener("animationend", (e) => { if (e.animationName === "introOut") start(); });
+    intro.addEventListener("click", () => intro.classList.add("in-skip"));
+    setTimeout(start, 2600);
+  }
+})();
