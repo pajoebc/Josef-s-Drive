@@ -41,18 +41,112 @@ ${pic(2, "")}
 <p class="cs-p">An ongoing contract engagement focused on strengthening Dowslakers’ brand positioning, digital growth strategy and marketing development.</p>
 <p class="cs-s">This case study presents the strategic scope and work developed during the engagement. No unverified performance results are claimed.</p>`;
 
+/* VirtiumStack content helpers */
+const H = (t) => `<div class="cs-k">${t}</div>`;
+const T = (t) => `<p class="cs-p">${t}</p>`;
+const UL = (a) => `<ul class="cs-ul">${a.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+const BX = (t, p) => `<div class="cs-box"><b>${t}</b><p>${p}</p></div>`;
+const VC = [
+  ["virtiumstack-creative-01-wrong-audience.jpg", "Creative 1: “You may be paying to advertise your business to the wrong audience.”"],
+  ["virtiumstack-creative-02-spend-another-naira.jpg", "Creative 2: “Before you spend another naira on ads, read this!”"],
+  ["virtiumstack-creative-03-dont-boost-another-post.jpg", "Creative 3: “Don’t boost another post until you read this!”"],
+  ["virtiumstack-creative-04-borrow-money-ads.jpg", "Creative 4: “Don’t go and borrow money to run ads until you read this!”"]
+];
+const vpic = (i) => `<figure class="cs-fig"><img src="./${VC[i][0]}" alt="${VC[i][1]}" loading="lazy"><figcaption>${VC[i][1]}</figcaption></figure>`;
+const FIG = BX("Campaign figures", "Amount spent: less than ₦200,000<br>Reach: more than 163,500<br>Impressions: more than 402,642<br>Link clicks: more than 30,286<br>Link CTR: 6.35%<br>Cost per link click: ₦6.55<br>Landing page views: more than 17,874<br>Cost per result: ₦7.75");
+
+const D_SEG = H("AUDIENCE SEGMENTATION STRATEGY") +
+  T("Segmentation comes before the advertising. VirtiumStack starts by describing the customer in plain terms: who they are, what they want and where they spend their attention. That description is then turned into targeting a platform can use.") +
+  H("WHAT GETS EXAMINED") +
+  UL(["<b>Demographics:</b> age range, role, income and business stage.", "<b>Interests:</b> the topics, pages and communities the audience already follows.", "<b>Behaviours:</b> how they search, buy and respond to advertising.", "<b>Pain points:</b> the problem that makes them act, in their own words.", "<b>Buying motivations:</b> what drives the decision, whether status, security, speed, savings or growth.", "<b>Geography:</b> the cities and regions where the offer is relevant.", "<b>Customer intent:</b> whether someone is browsing, comparing or ready to buy."]) +
+  H("FROM RESEARCH TO TARGETING") +
+  T("Every segment becomes its own ad set, with its own interests, locations and message. This keeps results comparable. The Audience Targeting Template campaign ran on four personas: struggling SMEs, student business owners, CEOs and Managing Directors, and digital marketers.") +
+  T("The free Audience Targeting Template gives business owners the same process, so they can define their customers before they pay for reach.");
+
+const D_CAP = H("CLIENT ACQUISITION PLAN") +
+  T("VirtiumStack wins clients through research and relevance. Each prospect goes through nine stages.") +
+  UL(["<b>Research.</b> Find a suitable business and study its digital presence.", "<b>Diagnose.</b> Identify a specific growth gap.", "<b>Strategic asset.</b> Prepare something useful before making contact, such as an audit or a short recommendation.", "<b>Decision-maker.</b> Find out who has the authority to act on it.", "<b>Contact.</b> Reach that person with a short, personal message.", "<b>Value.</b> Open with the asset. The pitch comes later.", "<b>Conversation.</b> Talk through their situation and priorities.", "<b>Validate.</b> Test the fit, the scope and the expectations on both sides.", "<b>Recommend.</b> Present a clear plan of work."]) +
+  T("The client sees evidence of understanding before any commitment is made. VirtiumStack only takes on work where it can add value.");
+
+const D_GROW = H("GROWTH STRATEGY") +
+  BX("Philosophy", "Influence is a skill. Growth is a system. Success can be engineered.") +
+  T("VirtiumStack is a Growth &amp; Influence Ecosystem. Research, strategy, advertising, outreach and education feed one another, so what is learned in one area sharpens the next.") +
+  H("DIAGNOSE → PRESCRIBE → EXECUTE") +
+  UL(["<b>Diagnose.</b> Audience research, prospect research and a review of the digital presence show what is holding growth back.", "<b>Prescribe.</b> A strategy built around that diagnosis: positioning, audience segments, messaging and channels.", "<b>Execute.</b> Performance marketing, creative development, outreach and email-list building, with results measured as they come in."]) +
+  T("Education and community sit inside the same system. Teaching digital marketing builds trust and an audience that VirtiumStack learns from and serves.");
+
+const D_FRAME = H("AUDIENCE TARGETING FRAMEWORK") +
+  T("A working sequence taken from the free Audience Targeting Template.") +
+  UL(["<b>1. Define the business objective.</b> Pick one measurable goal, such as enquiries or sales.", "<b>2. Identify the ideal customer.</b> Who they are, what they do and what they earn.", "<b>3. Segment the audience.</b> Split people by need as well as demographics.", "<b>4. Understand pain points and buying motivations.</b> What pushes each segment to act.", "<b>5. Identify relevant locations.</b> Where the offer applies and can be delivered.", "<b>6. Translate insights into advertising audiences.</b> Interests, behaviours, locations and lookalikes.", "<b>7. Test and refine.</b> Change one variable at a time and keep what works."]);
+
+const D_OUT = H("COLD OUTREACH COPY") +
+  T("Every outreach message rests on something observed about the recipient’s business. The examples below use square brackets for the details that change.") +
+  H("EMAIL STRUCTURE") +
+  UL(["<b>Subject.</b> Short and specific, naming the business or what was noticed.", "<b>Opening.</b> One sentence that shows the business was studied.", "<b>Value.</b> The observation, with a short recommendation or asset.", "<b>Call to action.</b> A single easy question."]) +
+  H("PERSONALISED EXAMPLE") +
+  BX("Subject: A thought on [Business]’s Instagram", "Hello [Name], [Business] posts regularly, but nothing in the posts tells a new customer what to do next. I wrote a short note on three changes that would make the page easier to buy from. May I send it over?") +
+  H("AUDIT-LED EXAMPLE") +
+  BX("Subject: I reviewed [Business]’s online presence", "Hello [Name], I went through how [Business] shows up on search and social and found two gaps in how new customers find you. I put them on one page. Would you like to see it?") +
+  H("FOLLOW-UP") +
+  BX("Four to five days later", "Hello [Name], following up on my note about [observation]. It takes two minutes to read, and I am happy to talk it through.") +
+  H("VALUE-LED CONVERSATION STARTER") +
+  BX("Question", "When someone new finds [Business] online, what do you want them to do next? The answer shapes what I would suggest.");
+
+const D_RES = H("PROSPECT RESEARCH METHODOLOGY") +
+  T("Research is the first stage of VirtiumStack’s client acquisition work, and it happens before any contact is made.") +
+  UL(["<b>Business identification.</b> Find businesses that match a clear criterion.", "<b>Digital presence.</b> Review the website, social accounts, search visibility and customer reviews.", "<b>Brand and marketing observations.</b> Note the positioning, the messaging and how consistent both are.", "<b>Customer acquisition opportunities.</b> Look for where customers could be found more easily or converted better.", "<b>Decision-makers.</b> Identify who owns marketing and growth decisions, using public business information.", "<b>Growth diagnosis.</b> Choose the one or two gaps that matter most.", "<b>Strategic asset.</b> Prepare a personalised audit or recommendation before reaching out."]) +
+  T("Businesses researched so far include Bueno Lifestyle, Paddy, Sun King, Drink Nature and Amuludun.");
+
+const D_CRE = H("AUDIENCE TARGETING TEMPLATE | CREATIVE STRATEGY") +
+  T("<b>Creative objective.</b> Win the attention of business owners and marketers, then move them to the landing page to request the free Audience Targeting Template.") +
+  H("THE FOUR HOOKS") +
+  UL(["“You may be paying to advertise your business to the wrong audience.”", "“Read this before spending another naira on ads.”", "“Don’t boost another post until you read this.”", "“Stop borrowing money to run ads until you read this.”"]) +
+  H("PERSONAS") +
+  T("Struggling SMEs, student business owners, CEOs and Managing Directors, and digital marketers. Each hook speaks to a worry about advertising spend that one or more of these groups share.") +
+  H("MESSAGING RATIONALE") +
+  T("Each hook interrupts the habit of spending first and thinking afterwards, then points to the free template as the next step. The offer stays the same across every creative. Only the hook and the visual change.") +
+  H("TESTING") +
+  T("Four variations of the same offer let the campaign test which tension people responded to, across the four personas.") +
+  vpic(0) + vpic(1) + vpic(2) + vpic(3);
+
+const CASE_V = H("VIRTIUMSTACK") + `<h2 class="cs-h">Building a Growth &amp; Influence Ecosystem</h2>` + vpic(0) +
+  H("WHAT VIRTIUMSTACK IS") +
+  T("VirtiumStack is a Growth &amp; Influence Ecosystem for businesses and marketers. It is intelligent, ambitious, practical, innovative and community-driven, African in perspective and built to global standards.") +
+  BX("Philosophy", "Influence is a skill. Growth is a system. Success can be engineered.") +
+  H("OPERATING MODEL") +
+  T("Diagnose → Prescribe → Execute. Research finds the problem, strategy answers it and execution is measured.") +
+  H("CAPABILITIES") +
+  UL(["Performance marketing", "Audience segmentation and targeting", "Creative and advertising development", "Research-led client acquisition", "Cold outreach and prospect research", "Email-list building and growth strategy", "Digital marketing education and community development"]) +
+  H("PROJECT 1: AUDIENCE TARGETING TEMPLATE CAMPAIGN") +
+  T("A paid campaign that sent relevant traffic to a Jotform page where business owners and marketers could request a free Audience Targeting Template. It ran on four personas and four messaging hooks.") +
+  FIG + vpic(1) + vpic(3) +
+  H("PROJECT 2: POST TO PROFIT") +
+  T("A free four-hour digital marketing bootcamp for the VirtiumStack community.") +
+  BX("Event plan", "Audience: business owners, creators and digital marketers. Content: content strategy, viral architecture, paid advertising and social media management. Mentorship and professional referral opportunities.") +
+  BX("Planned targets", "A promotional budget of ₦15,000 over nine days, with a target of 60 registrations and 10 volunteers.");
+
 const ROOT = [
-  F("VirtiumStack", "Role: Lead | Growth & Marketing Strategist. Performance marketing, audience segmentation, campaign strategy, cold outreach copywriting, prospect research, email-list building, client acquisition and growth strategy.", [
-    X("VirtiumStack Case Study", "doc", "Case study covering the growth and marketing work. " + PH),
-    F("Strategy", "Growth and client acquisition strategy.", [
-      X("Growth Strategy", "doc", PH), X("Audience Segmentation", "doc", PH), X("Client Acquisition Plan", "doc", PH)]),
-    F("Campaign Reports", "Performance marketing reporting.", [
-      X("Campaign Results Summary", "sheet", "Reported results: average CTR 13.6% and average cost per link click ₦4. Conversion and lead figures have not been provided and are not stated.", { ph: false }),
-      X("Performance Marketing Report", "pdf", PH)]),
-    F("Outreach", "Cold outreach and list building.", [
-      X("Cold Outreach Copy", "doc", PH), X("Prospect Research", "sheet", PH), X("Email List Building", "doc", PH)]),
-    F("Creative Work", "Ad creative and campaign assets.", [X("Ad Creative Samples", "img", PH)]),
-    X("virtiumstack.png", "img", "Logo asset slot. Add assets/virtiumstack.png.", { img: "assets/virtiumstack.png" })
+  F("VirtiumStack", "Role: Lead | Growth & Marketing Strategist. A Growth & Influence Ecosystem: performance marketing, audience segmentation, advertising strategy, cold outreach, prospect research, email-list building, client acquisition and growth strategy.", [
+    X("VirtiumStack Case Study", "doc", "VirtiumStack: Building a Growth & Influence Ecosystem.", { ph: false, html: CASE_V, img: "./virtiumstack-creative-02-spend-another-naira.jpg" }),
+    F("Strategy", "Audience segmentation, client acquisition, growth strategy and targeting framework.", [
+      X("Audience Segmentation Strategy", "doc", "How VirtiumStack turns audience research into practical advertising targeting.", { ph: false, html: D_SEG }),
+      X("Client Acquisition Plan", "doc", "Research → Diagnose → Strategic Asset → Decision-Maker → Contact → Value → Conversation → Validate → Recommend.", { ph: false, html: D_CAP }),
+      X("Growth Strategy", "doc", "The Growth & Influence Ecosystem: Diagnose → Prescribe → Execute.", { ph: false, html: D_GROW }),
+      X("Audience Targeting Framework", "doc", "A seven-step framework based on the free Audience Targeting Template.", { ph: false, html: D_FRAME })]),
+    F("Campaign Reports", "Audience Targeting Template campaign reporting.", [
+      X("Campaign Reports", "sheet", "Excel workbook for the Audience Targeting Template campaign: campaign overview, performance analysis and data validation.", { ph: false, file: "./virtiumstack-campaign-reports.xlsx" }),
+      X("Performance Marketing Report", "pdf", "Performance report on the Audience Targeting Template campaign.", { ph: false, file: "./virtiumstack-performance-marketing-report.pdf" })]),
+    F("Outreach", "Cold outreach, email listings and prospect research.", [
+      X("Cold Outreach Copy", "doc", "Research-led outreach structures, examples and follow-ups.", { ph: false, html: D_OUT }),
+      X("Email Listings", "sheet", "Prospect listing template.", { ph: false, file: "./virtiumstack-email-listings.xlsx" }),
+      X("Prospect Research", "doc", "The VirtiumStack prospect research methodology.", { ph: false, html: D_RES })]),
+    F("Creative Works", "Advertising creatives for the Audience Targeting Template campaign.", [
+      X("Audience Targeting Template | Creative Strategy", "doc", "Creative objective, four hooks, personas, rationale and testing.", { ph: false, html: D_CRE, img: "./" + VC[0][0] }),
+      X("Creative 1: Wrong Audience", "img", "Hook: " + VC[0][1], { ph: false, img: "./" + VC[0][0] }),
+      X("Creative 2: Spend Another Naira", "img", "Hook: " + VC[1][1], { ph: false, img: "./" + VC[1][0] }),
+      X("Creative 3: Don’t Boost Another Post", "img", "Hook: " + VC[2][1], { ph: false, img: "./" + VC[2][0] }),
+      X("Creative 4: Borrow Money for Ads", "img", "Hook: " + VC[3][1], { ph: false, img: "./" + VC[3][0] })]),
+    X("virtiumstack.png", "img", "VirtiumStack brand image, taken from the Audience Targeting Template creatives.", { ph: false, img: "./virtiumstack.png" })
   ], { star: 1 }),
   F("Washr", "Role: Founder & Head of Marketing and Growth. Business building, marketing strategy, growth, demand generation, DTM strategy and calculator implementation as a lead-generation strategy.", [
     X("Washr Case Study", "doc", "Key business result: ₦3.8 million generated within the first 60 days. This is a business-wide figure and not attributed solely to advertising.", { ph: false }),
@@ -190,6 +284,7 @@ function renderDet() {
   <div class="db"><h4>About</h4><p>${esc(x.desc)}</p>${x.ph ? '<span class="ph">Placeholder, not yet supplied</span>' : ""}
   ${sub}<h4>Details</h4><dl><dt>Type</dt><dd>${x.kind === "folder" ? "Folder" : TYPES[x.type][0]}</dd><dt>Owner</dt><dd>Olusesan Josephs</dd><dt>Location</dt><dd>${esc(loc)}</dd><dt>Modified</dt><dd>${x.mod}</dd></dl></div>`;
   if (x.html) { d.querySelector(".dpv").remove(); d.querySelector(".db").outerHTML = '<div class="db cs">' + x.html + "</div>"; }
+  if (x.file) d.querySelector(".db").insertAdjacentHTML("beforeend", `<h4>File</h4><p><a href="${x.file}" target="_blank" rel="noopener">Open ${esc(x.name)}</a></p>`);
   $("dx").onclick = () => { S.det = false; render(); };
 }
 function openDet(x) { S.sel = x.id; S.det = true; renderDet(); }
