@@ -310,7 +310,10 @@ function openNew(type) {
 document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-md],[data-vcard]"); if (!t) return;
   if (t.dataset.vcard) {
-    const v = "BEGIN:VCARD\nVERSION:3.0\nFN:Olusesan Josephs\nN:Josephs;Olusesan;;;\nTITLE:Marketing & Growth Lead\nTEL;TYPE=CELL:" + CONTACT.phone + "\nEMAIL:" + CONTACT.email + "\nURL:" + CONTACT.x + "\nEND:VCARD\n";
+    const L = ["BEGIN:VCARD", "VERSION:3.0", "FN:Olusesan Josephs", "N:Josephs;Olusesan;;;", "TITLE:Marketing & Growth Lead", "TEL;TYPE=CELL:" + CONTACT.phone, "EMAIL;TYPE=INTERNET:" + CONTACT.email, "item1.URL:" + CONTACT.x, "item1.X-ABLabel:X"];
+    if (CONTACT.linkedin) L.push("item2.URL:" + CONTACT.linkedin, "item2.X-ABLabel:LinkedIn");
+    L.push("END:VCARD");
+    const v = L.join("\r\n") + "\r\n";
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = "Olusesan-Josephs.vcf"; document.body.appendChild(a); a.click(); a.remove(); return;
   }
   const k = t.dataset.md;
