@@ -321,6 +321,31 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("click", (e) => { if (e.target.id === "md") closeNew(); });
 
+/* ODX Labs */
+const OX = ["1906138520369979469", "1924570948390338611", "1916962802540957876", "1926930351525392517"].map((id) => "https://x.com/pajoebc/status/" + id);
+const OX_LINKS = UL(OX.map((u, i) => `<a href="${u}" target="_blank" rel="noopener">Original X post ${i + 1}</a>`));
+const OX_CARD = `<div class="wc"><div class="wc-n">40%<span>+</span></div><div class="wc-l"></div><div class="wc-s wc-s1">INCREASE IN FOLLOWER ENGAGEMENT</div><div class="wc-s wc-s2">CONTENT, COMMUNITY AND THOUGHT LEADERSHIP</div></div>`;
+const OX_DOC = `<figure class="cs-fig"><img src="./odx-labs-cover.svg" alt="ODX Labs, Marketing Ambassador" loading="lazy"></figure>` +
+  H("PROJECT OVERVIEW") + `<h2 class="cs-h">Making blockchain make sense</h2>` +
+  BX("ODX Labs", "Role: Marketing Ambassador<br>Engagement ended: January 2026") +
+  OX_CARD +
+  H("THE CHALLENGE") +
+  T("Blockchain is hard to explain. The vocabulary is unfamiliar, the concepts are abstract, and a newcomer has little reason to trust a technology they cannot picture. For non-technical audiences, adoption starts with understanding and trust. Content that assumes technical knowledge loses them in the first line.") +
+  H("MY APPROACH") +
+  UL(["<b>Educational content.</b> I created content that explains blockchain concepts in plain language for people with no technical background.", "<b>Social campaigns.</b> I built campaigns on social media around those explanations.", "<b>Thought leadership.</b> I positioned myself as a clear voice on Web3 topics for a general audience.", "<b>Community conversations.</b> I took part in the discussions around the content and kept them going.", "<b>Web3 relationships.</b> I built relationships with Web3 communities and influencers to extend organic reach."]) +
+  H("EXECUTION AND WORK SAMPLES") +
+  T("Selected original posts from my X account, @pajoebc:") + OX_LINKS +
+  H("COMMUNITY-LED AND WORD-OF-MOUTH MARKETING") +
+  T("<b>What I did.</b> I used community engagement and word-of-mouth marketing to raise awareness, start conversations and strengthen organic distribution.") +
+  T("<b>Why it works.</b> Education gives people a starting point, because a clear explanation is something they can respond to, question and repeat. Consistent conversation helps them understand and discuss what they have learned. Relationships with Web3 communities and influencers carry the message to people who would not have found it alone. When community members share what they learned and introduce others to the project, word-of-mouth becomes a distribution channel that grows with the community.") +
+  H("RESULTS") +
+  T("Follower engagement increased by more than 40%. It came from content, community conversations and thought-leadership positioning.") +
+  H("MY CONTRIBUTION") +
+  UL(["Created educational content and social campaigns that explained blockchain concepts to non-technical audiences.", "Increased follower engagement by more than 40% through content creation, community conversations and thought-leadership positioning.", "Built relationships with Web3 communities and influencers to extend organic reach.", "Used community engagement and word-of-mouth marketing to build awareness and organic distribution."]) +
+  T("ODX Labs’ wider results belong to its whole team. This case study covers my role as Marketing Ambassador.") +
+  H("KEY TAKEAWAY") +
+  T("People spread what they understand. Education starts the conversation, community keeps it going, and the people in it do the distributing.");
+
 const ROOT = [
   F("VirtiumStack", "Role: Lead | Growth & Marketing Strategist. A Growth & Influence Ecosystem: performance marketing, audience segmentation, advertising strategy, cold outreach, prospect research, email-list building, client acquisition and growth strategy.", [
     X("VirtiumStack Case Study", "doc", "VirtiumStack: Building a Growth & Influence Ecosystem.", { ph: false, html: CASE_V, img: "./virtiumstack-creative-02-spend-another-naira.jpg" }),
@@ -392,7 +417,11 @@ const ROOT = [
     X("dowslakers.png", "img", "Brand image from the supplied Dowslakers photography (nameplate detail). No official logo file was supplied.", { ph: false, img: "./dowslakers.png" })
   ], { star: 1 }),
   X("About Olusesan Josephs", "doc", "A professional profile: career, businesses, approach and direction.", { ph: false, html: ABOUT_DOC, img: PHOTO, about: 1 }),
-  X("Olusesan Josephs | CV", "pdf", "Curriculum vitae. Open it to read or download it.", { ph: false, html: CV_DOC, img: "./olusesan-josephs-cv-page-1.jpg", about: 1 })
+  X("Olusesan Josephs | CV", "pdf", "Curriculum vitae. Open it to read or download it.", { ph: false, html: CV_DOC, img: "./olusesan-josephs-cv-page-1.jpg", about: 1 }),
+  F("ODX Labs", "Role: Marketing Ambassador. Educational content, social campaigns and community-led marketing that made blockchain accessible to non-technical audiences. Engagement ended January 2026.", [
+    X("ODX Labs Case Study", "doc", "Making blockchain make sense: follower engagement up more than 40% through content, community conversations and thought leadership.", { ph: false, html: OX_DOC, img: "./odx-labs-cover.svg" }),
+    F("Work Samples", "Original X posts from @pajoebc created as Marketing Ambassador for ODX Labs.", OX.map((u, i) => X("Original X post " + (i + 1), "doc", "Original post by @pajoebc on X.", { ph: false, file: u })))
+  ], { star: 1 })
 ];
 
 /* ---------- helpers ---------- */

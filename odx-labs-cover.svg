@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="ODX Labs, Marketing Ambassador: education, community, word of mouth">
+<rect width="1200" height="800" fill="#0b2a5b"/>
+<g stroke="#2f5fa8" stroke-width="2" fill="none" opacity=".9">
+<path d="M600 360L330 250M600 360L870 250M600 360L330 520M600 360L870 520M330 250L170 360M330 520L170 360M870 250L1030 360M870 520L1030 360M330 250L330 520M870 250L870 520M170 360L90 250M1030 360L1110 250M170 360L90 480M1030 360L1110 480"/>
+</g>
+<g fill="#0b2a5b" stroke="#2f5fa8" stroke-width="3">
+<circle cx="330" cy="250" r="22"/><circle cx="870" cy="250" r="22"/><circle cx="330" cy="520" r="22"/><circle cx="870" cy="520" r="22"/>
+<circle cx="170" cy="360" r="16"/><circle cx="1030" cy="360" r="16"/><circle cx="90" cy="250" r="10"/><circle cx="1110" cy="250" r="10"/><circle cx="90" cy="480" r="10"/><circle cx="1110" cy="480" r="10"/>
+</g>
+<circle cx="600" cy="360" r="62" fill="#f2c14e"/>
+<circle cx="600" cy="360" r="86" fill="none" stroke="#f2c14e" stroke-width="2" opacity=".5"/>
+<g font-family="Roboto, Arial, sans-serif" text-anchor="middle">
+<text x="600" y="590" font-size="24" font-weight="500" fill="#f2c14e" letter-spacing="8">ODX LABS</text>
+<text x="600" y="640" font-size="46" font-weight="500" fill="#ffffff">Marketing Ambassador</text>
+<text x="600" y="690" font-size="22" fill="#d3e3fd" letter-spacing="5">EDUCATION  ·  COMMUNITY  ·  WORD OF MOUTH</text>
+</g>
+</svg>
